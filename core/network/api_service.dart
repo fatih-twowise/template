@@ -5,12 +5,12 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:pixo/core/network/api_paths.dart';
-import 'package:pixo/core/network/interceptors/auth_interceptor.dart';
-import 'package:pixo/core/network/interceptors/network_interceptor.dart';
-import 'package:pixo/core/router/app_router.dart';
-import 'package:pixo/core/utils/enums/http_type.dart';
-import 'package:pixo/core/utils/exceptions/api_exceptions.dart';
+import 'api_paths.dart';
+import 'interceptors/auth_interceptor.dart';
+import 'interceptors/network_interceptor.dart';
+import '../router/app_router.dart';
+import 'enums/http_type.dart';
+import 'exceptions/api_exceptions.dart';
 
 final class ApiService {
   ApiService._();

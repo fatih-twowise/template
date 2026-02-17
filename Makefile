@@ -61,6 +61,10 @@ copy_resources:
 		echo "✅ Font klasörleri kopyalanıyor..."; \
 		cp -r $(SOURCE_FONTS_DIR)/* $(PROJECT_DIR)/assets/fonts/; \
 	fi
+	@if [ -d "core" ]; then \
+		echo "✅ Core mimari yapısı kopyalanıyor..."; \
+		cp -r core $(PROJECT_DIR)/lib/; \
+	fi
 
 # 6. Launcher Config
 generate_config:
@@ -69,9 +73,10 @@ generate_config:
 	@echo "  ios: true" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
 	@echo "  image_path: \"assets/icons/app_icon.png\"" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
 	@echo "  min_sdk_android: 21" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
+	@echo "  remove_alpha_ios: true" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
 
 run_icon_gen:
-	@if [ -f "$(SOURCE_ICON)" ]; then cd $(PROJECT_DIR) && dart run flutter_launcher_icons; fi
+	@if [ -f "$(SOURCE_ICON)" ]; then cd $(PROJECT_DIR) && dart run flutter_launcher_icons -f flutter_launcher_icons.yaml; fi
 
 # 7. Theme Setup
 setup_theme:

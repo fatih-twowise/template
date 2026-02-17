@@ -1,10 +1,10 @@
-import 'package:pixo/core/base/base_response_model.dart';
-import 'package:pixo/core/network/api_paths.dart';
-import 'package:pixo/core/network/api_service.dart';
-import 'package:pixo/core/user/model/create_user_request_dto.dart';
-import 'package:pixo/core/user/model/create_user_response.dart';
-import 'package:pixo/core/user/model/user.dart';
-import 'package:pixo/core/utils/enums/http_type.dart';
+import '../../base/base_response_model.dart';
+import '../../network/api_paths.dart';
+import '../../network/api_service.dart';
+import '../model/create_user_request_dto.dart';
+import '../model/create_user_response.dart';
+import '../model/user.dart';
+import '../../network/enums/http_type.dart';
 
 class UserRepository {
   final ApiService apiService = ApiService.instance;

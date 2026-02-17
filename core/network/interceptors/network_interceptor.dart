@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:pixo/core/router/app_router.dart';
+import '../../router/app_router.dart';
 
 class NetworkInterceptor extends Interceptor {
   final Dio dio;

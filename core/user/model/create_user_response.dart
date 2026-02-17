@@ -1,5 +1,5 @@
-import 'package:pixo/core/user/model/device.dart';
-import 'package:pixo/core/user/model/user.dart';
+import 'package:template_name/core/user/model/device.dart';
+import 'package:template_name/core/user/model/user.dart';
 
 class CreateUserResponse extends User {
   final String token;

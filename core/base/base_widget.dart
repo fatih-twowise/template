@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:pixo/core/base_state_management/base_change_notifier.dart';
+import 'package:template_name/core/base_state_management/base_change_notifier.dart';
 
 abstract class ReactiveBaseWidget<T extends BaseChangeNotifier>
     extends StatelessWidget {

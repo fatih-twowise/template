@@ -1,8 +1,8 @@
 // lib/core/base/base_view.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:pixo/locator.dart';
-import 'package:pixo/core/base_state_management/base_change_notifier.dart';
+import '../../locator.dart';
+import '../base_state_management/base_change_notifier.dart';
 import 'package:provider/provider.dart';
 
 abstract class BaseView<T extends BaseChangeNotifier> extends StatefulWidget {

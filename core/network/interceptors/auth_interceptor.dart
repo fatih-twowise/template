@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:pixo/core/network/api_paths.dart';
-import 'package:pixo/core/router/app_router.dart';
-import 'package:pixo/core/user/user_controller.dart';
+import '../api_paths.dart';
+import '../../router/app_router.dart';
+import '../../user/user_controller.dart';
 
 class AuthInterceptor extends Interceptor {
   @override

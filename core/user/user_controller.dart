@@ -4,14 +4,11 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:device_uuid/device_uuid.dart';
 import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:pixo/common/widgets/app_dialogs.dart';
-import 'package:pixo/core/base_state_management/base_change_notifier.dart';
-import 'package:pixo/core/storage/storage_keys.dart';
-import 'package:pixo/core/storage/storage_service.dart';
-import 'package:pixo/core/user/model/create_user_request_dto.dart';
-import 'package:pixo/core/user/model/device.dart';
-import 'package:pixo/core/user/model/user.dart';
-import 'package:pixo/core/user/repository/user_repository.dart';
+import '../base_state_management/base_change_notifier.dart';
+import 'model/create_user_request_dto.dart';
+import 'model/device.dart';
+import 'model/user.dart';
+import 'repository/user_repository.dart';
 
 final class UserController extends BaseChangeNotifier {
   UserController._();

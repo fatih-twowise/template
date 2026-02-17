@@ -1,4 +1,4 @@
-import 'package:pixo/core/user/model/device.dart';
+import 'package:template_name/core/user/model/device.dart';
 
 class CreateUserRequestDto {
   final String deviceId;
