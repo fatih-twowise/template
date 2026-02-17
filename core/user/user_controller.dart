@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import '../base_state_management/base_change_notifier.dart';
-import '../dialogs/app_dialogs.dart';
+import '../../common/dialogs/app_dialogs.dart';
 import '../storage/storage_keys.dart';
 import '../storage/storage_service.dart';
 import 'model/create_user_request_dto.dart';

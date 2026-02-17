@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../router/app_router.dart';
+import '../../core/router/app_router.dart';
 
 /// Uygulama genelinde kullanılan dialog yardımcıları.
 abstract final class AppDialogs {

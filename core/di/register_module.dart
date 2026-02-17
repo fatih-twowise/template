@@ -2,6 +2,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:injectable/injectable.dart';
 
 import '../network/api_service.dart';
+import '../storage/i_storage_service.dart';
+import '../storage/storage_service.dart';
 
 @module
 abstract class RegisterModule {
@@ -16,4 +18,7 @@ abstract class RegisterModule {
 
   @lazySingleton
   ApiService get apiService => ApiService.instance;
+
+  @lazySingleton
+  IStorageService get storageService => StorageService.instance;
 }

@@ -38,7 +38,7 @@ directories:
 
 packages:
 	@echo "📦 Paketler yükleniyor..."
-	@cd $(PROJECT_DIR) && flutter pub add dio flutter_bloc get_it go_router json_annotation equatable cached_network_image provider injectable hive_flutter device_info_plus package_info_plus shared_preferences
+	@cd $(PROJECT_DIR) && flutter pub add dio flutter_bloc get_it go_router json_annotation equatable cached_network_image provider injectable hive_flutter device_info_plus package_info_plus shared_preferences flutter_secure_storage
 	@cd $(PROJECT_DIR) && flutter pub add --dev build_runner json_serializable flutter_launcher_icons flutter_lints injectable_generator
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: add dependencies" >/dev/null 2>&1 || true
 	@echo "✅ Paket kurulumu tamamlandı."

@@ -3,10 +3,11 @@
 clean_main:
 	@echo "🧹 Main.dart temizleniyor..."
 	@echo "import 'package:flutter/material.dart';" > $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'package:provider/provider.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/init/theme/app_theme.dart';" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "import 'core/init/theme/app_colors.dart';" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "import 'core/init/theme/app_text_styles.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/router/app_router.dart';" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'core/languages/app_locale.dart';" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'core/languages/language_controller.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'locator.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "void main() async {" >> $(PROJECT_DIR)/lib/main.dart
@@ -20,11 +21,19 @@ clean_main:
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  @override" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  Widget build(BuildContext context) {" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "    return MaterialApp.router(" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      title: '$(NAME)'," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      debugShowCheckedModeBanner: false," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      theme: AppTheme.lightTheme," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      routerConfig: appRouter," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    return ChangeNotifierProvider<LanguageController>(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      create: (_) => getIt<LanguageController>()..initController()," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      child: Consumer<LanguageController>(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "        builder: (context, lang, _) {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          return MaterialApp.router(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            title: '$(NAME)'," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            debugShowCheckedModeBanner: false," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            theme: AppTheme.lightTheme," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            locale: lang.locale," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            routerConfig: appRouter," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          );" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "        }," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      )," >> $(PROJECT_DIR)/lib/main.dart
 	@echo "    );" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  }" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/main.dart

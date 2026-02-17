@@ -11,6 +11,10 @@ copy_resources:
 		echo "✅ Core mimari yapısı kopyalanıyor..."; \
 		cp -r core $(PROJECT_DIR)/lib/; \
 	fi
+	@if [ -d "common" ]; then \
+		echo "✅ Common katmanı kopyalanıyor..."; \
+		cp -r common $(PROJECT_DIR)/lib/; \
+	fi
 	@if [ -d "features" ]; then \
 		echo "✅ Feature'lar kopyalanıyor..."; \
 		cp -r features $(PROJECT_DIR)/lib/; \
