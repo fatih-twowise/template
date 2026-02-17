@@ -7,6 +7,11 @@ copy_resources:
 		echo "✅ Font klasörleri kopyalanıyor..."; \
 		cp -r $(SOURCE_FONTS_DIR)/* $(PROJECT_DIR)/assets/fonts/; \
 	fi
+	@if [ -d "style/icons" ]; then \
+		echo "✅ Icon dosyaları kopyalanıyor..."; \
+		mkdir -p $(PROJECT_DIR)/assets/icons; \
+		cp -r style/icons/* $(PROJECT_DIR)/assets/icons/; \
+	fi
 	@if [ -d "style/flags" ]; then \
 		echo "✅ Ülke bayrakları kopyalanıyor..."; \
 		mkdir -p $(PROJECT_DIR)/assets/images/flags; \

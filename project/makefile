@@ -1,7 +1,7 @@
 SYMBOL_PATH=build/app/symbols
 
 asset-gen:
-	cd generator && dart asset_gen.dart fonts icons images/flags gifs images images/home lottie images/wellness
+	cd generator && dart asset_gen.dart icons images images/flags
 
 pub.get:
 	flutter pub get 

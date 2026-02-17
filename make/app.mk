@@ -66,6 +66,13 @@ gen_l10n:
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: generate l10n files" >/dev/null 2>&1 || true
 	@echo "✅ flutter gen-l10n adımı tamamlandı (varsa l10n ayarlarına göre dosyalar üretildi)."
 
+asset_gen:
+	@echo "🧩 Asset sabitleri üretiliyor (asset-gen)..."
+	@cd $(PROJECT_DIR) && make -f makefile asset-gen || true
+	@cd $(PROJECT_DIR) && git add lib/core/utils/constants/asset_constants.dart >/dev/null 2>&1 || true
+	@cd $(PROJECT_DIR) && git commit -m "chore: generate asset constants" >/dev/null 2>&1 || true
+	@echo "✅ Asset sabitleri üretimi tamamlandı."
+
 message:
 	@echo "---------------------------------------------------"
 	@echo "✅ Proje Tamamlandı: $(NAME)"
