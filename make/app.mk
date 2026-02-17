@@ -28,9 +28,14 @@ clean_main:
 	@echo "    );" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  }" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/main.dart
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup main.dart" >/dev/null 2>&1 || true
+	@echo "✅ main.dart oluşturma tamamlandı."
 
 message:
 	@echo "---------------------------------------------------"
 	@echo "✅ Proje Tamamlandı: $(NAME)"
 	@echo "🔤 Fontlar: fonts/klasör_adı (Aile Adı) olarak eklendi."
 	@echo "---------------------------------------------------"
+	@echo "📂 VS Code ile proje açılıyor (code .)..."
+	@cd $(PROJECT_DIR) && code . >/dev/null 2>&1 || true
+	@echo "✅ Proje dizini açma denemesi tamamlandı (code .)."

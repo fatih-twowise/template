@@ -7,9 +7,13 @@ generate_config:
 	@echo "  image_path: \"assets/icons/app_icon.png\"" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
 	@echo "  min_sdk_android: 21" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
 	@echo "  remove_alpha_ios: true" >> $(PROJECT_DIR)/flutter_launcher_icons.yaml
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: add launcher icons config" >/dev/null 2>&1 || true
+	@echo "✅ Launcher icon konfigürasyonu yazıldı."
 
 run_icon_gen:
 	@if [ -f "$(SOURCE_ICON)" ]; then cd $(PROJECT_DIR) && dart run flutter_launcher_icons -f flutter_launcher_icons.yaml; fi
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: generate launcher icons" >/dev/null 2>&1 || true
+	@echo "✅ Launcher icon üretimi tamamlandı."
 
 setup_theme:
 	@echo "🎨 Tema dosyaları entegre ediliyor..."
@@ -27,6 +31,8 @@ setup_theme:
 	@echo "    );" >> $(PROJECT_DIR)/lib/core/init/theme/app_theme.dart
 	@echo "  }" >> $(PROJECT_DIR)/lib/core/init/theme/app_theme.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/core/init/theme/app_theme.dart
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup theme" >/dev/null 2>&1 || true
+	@echo "✅ Tema kurulumu tamamlandı."
 
 register_fonts:
 	@echo "🔤 Fontlar pubspec.yaml dosyasına işleniyor..."
@@ -65,3 +71,5 @@ register_fonts:
 	@echo "}" >> $(PROJECT_DIR)/font_setup.dart
 	@cd $(PROJECT_DIR) && dart run font_setup.dart
 	@rm $(PROJECT_DIR)/font_setup.dart
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: register fonts" >/dev/null 2>&1 || true
+	@echo "✅ Font kayıtları tamamlandı."

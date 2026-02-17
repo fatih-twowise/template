@@ -19,6 +19,8 @@ copy_resources:
 		echo "✅ Module paketleri kopyalanıyor..."; \
 		cp -r $(MODULE_DIR) $(PROJECT_DIR)/; \
 	fi
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: copy resources" >/dev/null 2>&1 || true
+	@echo "✅ Kaynak kopyalama tamamlandı."
 
 # module/ altındaki her paketi (pubspec.yaml olan klasör) projeye path dependency olarak ekle
 add_module_deps:
@@ -31,6 +33,8 @@ add_module_deps:
 			flutter pub add $$pkg --path="$${d%/}"; \
 		fi; \
 	done
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: add local module dependencies" >/dev/null 2>&1 || true
+	@echo "✅ Lokal module bağımlılıkları eklendi."
 
 create_locator:
 	@echo "📌 Locator (Injectable + GetIt) oluşturuluyor..."
@@ -47,10 +51,14 @@ create_locator:
 	@echo "  asExtension: true," >> $(PROJECT_DIR)/lib/locator.dart
 	@echo ")" >> $(PROJECT_DIR)/lib/locator.dart
 	@echo "Future<void> configureDependencies() async => getIt.init();" >> $(PROJECT_DIR)/lib/locator.dart
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup locator" >/dev/null 2>&1 || true
+	@echo "✅ Locator oluşturma tamamlandı."
 
 run_build_runner:
 	@echo "🔧 build_runner ile locator.config.dart üretiliyor..."
 	@cd $(PROJECT_DIR) && dart run build_runner build --delete-conflicting-outputs
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: generate locator.config.dart" >/dev/null 2>&1 || true
+	@echo "✅ build_runner ile DI config üretimi tamamlandı."
 
 setup_minimal_router:
 	@echo "🛣 Router yazılıyor (splash / onboarding / shell: home + settings)..."
@@ -104,3 +112,5 @@ setup_minimal_router:
 	@echo "  static const String home = '/home';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
 	@echo "  static const String settings = '/settings';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup router" >/dev/null 2>&1 || true
+	@echo "✅ Router kurulumu tamamlandı."
