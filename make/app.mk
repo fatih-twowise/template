@@ -60,6 +60,12 @@ clean_main:
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup main.dart" >/dev/null 2>&1 || true
 	@echo "✅ main.dart oluşturma tamamlandı."
 
+gen_l10n:
+	@echo "🈶 Lokalizasyon dosyaları üretiliyor (flutter gen-l10n)..."
+	@cd $(PROJECT_DIR) && flutter gen-l10n || true
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: generate l10n files" >/dev/null 2>&1 || true
+	@echo "✅ flutter gen-l10n adımı tamamlandı (varsa l10n ayarlarına göre dosyalar üretildi)."
+
 message:
 	@echo "---------------------------------------------------"
 	@echo "✅ Proje Tamamlandı: $(NAME)"

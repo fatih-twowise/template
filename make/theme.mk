@@ -49,41 +49,6 @@ setup_theme:
 	@echo "✅ Tema kurulumu tamamlandı."
 
 register_fonts:
-	@echo "🔤 Fontlar pubspec.yaml dosyasına işleniyor..."
-	@echo "import 'dart:io';" > $(PROJECT_DIR)/font_setup.dart
-	@echo "void main() {" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  final pubspec = File('pubspec.yaml');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  final lines = pubspec.readAsLinesSync();" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  final fontsDir = Directory('assets/fonts');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  if (!fontsDir.existsSync()) return;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  final folders = fontsDir.listSync().whereType<Directory>().toList();" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  if (folders.isEmpty) return;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  List<String> newLines = [];" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  bool inFlutter = false;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  bool fontsAdded = false;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  for (var line in lines) {" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "    newLines.add(line);" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "    if (line.trim() == 'flutter:') inFlutter = true;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "    if (inFlutter && line.contains('uses-material-design: true') && !fontsAdded) {" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "      newLines.add('  fonts:');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "      for (var folder in folders) {" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "        var familyName = folder.uri.pathSegments.where((s) => s.isNotEmpty).last;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "        var files = folder.listSync().where((f) => f.path.endsWith('.ttf') || f.path.endsWith('.otf'));" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "        if (files.isNotEmpty) {" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "          newLines.add('    - family: \$$familyName');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "          newLines.add('      fonts:');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "          for (var file in files) {" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "             var assetPath = file.path.replaceAll(r'\\', '/');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "             newLines.add('        - asset: \$$assetPath');" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "          }" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "        }" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "      }" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "      fontsAdded = true;" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "    }" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  }" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "  pubspec.writeAsStringSync(newLines.join(Platform.lineTerminator));" >> $(PROJECT_DIR)/font_setup.dart
-	@echo "}" >> $(PROJECT_DIR)/font_setup.dart
-	@cd $(PROJECT_DIR) && dart run font_setup.dart
-	@rm $(PROJECT_DIR)/font_setup.dart
-	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: register fonts" >/dev/null 2>&1 || true
-	@echo "✅ Font kayıtları tamamlandı."
+	@echo "🔤 Fontlar zaten pubspec.yaml içinde sabit olarak tanımlı, ekstra işlem yapılmıyor."
+	@cd $(PROJECT_DIR) && git add pubspec.yaml >/dev/null 2>&1 && git commit -m "chore: confirm font config" >/dev/null 2>&1 || true
+	@echo "✅ Font kayıt adımı (no-op) tamamlandı."

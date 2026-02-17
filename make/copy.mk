@@ -7,6 +7,11 @@ copy_resources:
 		echo "✅ Font klasörleri kopyalanıyor..."; \
 		cp -r $(SOURCE_FONTS_DIR)/* $(PROJECT_DIR)/assets/fonts/; \
 	fi
+	@if [ -d "style/flags" ]; then \
+		echo "✅ Ülke bayrakları kopyalanıyor..."; \
+		mkdir -p $(PROJECT_DIR)/assets/images/flags; \
+		cp -r style/flags/* $(PROJECT_DIR)/assets/images/flags/; \
+	fi
 	@if [ -d "project/core" ]; then \
 		echo "✅ Core mimari yapısı kopyalanıyor..."; \
 		cp -r project/core $(PROJECT_DIR)/lib/; \
@@ -22,6 +27,10 @@ copy_resources:
 	@if [ -d "project/$(MODULE_DIR)" ]; then \
 		echo "✅ Module paketleri kopyalanıyor..."; \
 		cp -r project/$(MODULE_DIR) $(PROJECT_DIR)/; \
+	fi
+	@if [ -f "l10n.yaml" ]; then \
+		echo "✅ l10n.yaml kopyalanıyor..."; \
+		cp l10n.yaml $(PROJECT_DIR)/l10n.yaml; \
 	fi
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: copy resources" >/dev/null 2>&1 || true
 	@echo "✅ Kaynak kopyalama tamamlandı."

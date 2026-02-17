@@ -19,12 +19,12 @@ SOURCE_FONTS_DIR := style/fonts
 # Kendi paketlerin (project/module/ altındaki her pubspec.yaml = bir paket)
 MODULE_DIR := module
 
-.PHONY: new create git_init bundle_ids directories packages assets copy_resources add_module_deps create_locator setup_minimal_router run_build_runner generate_config run_icon_gen setup_theme register_fonts clean_main message
+.PHONY: new create git_init bundle_ids directories packages assets copy_resources add_module_deps create_locator setup_minimal_router run_build_runner generate_config run_icon_gen setup_theme register_fonts clean_main gen_l10n message
 
 # ------------------------------------------
 # ANA KOMUT
 # ------------------------------------------
-new: create git_init bundle_ids directories packages assets copy_resources add_module_deps create_locator setup_minimal_router generate_config run_icon_gen setup_theme register_fonts clean_main run_build_runner message
+new: create git_init bundle_ids directories packages assets copy_resources add_module_deps create_locator setup_minimal_router generate_config run_icon_gen setup_theme register_fonts clean_main run_build_runner gen_l10n message
 
 include make/project.mk
 include make/copy.mk
