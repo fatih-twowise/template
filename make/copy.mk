@@ -7,21 +7,21 @@ copy_resources:
 		echo "✅ Font klasörleri kopyalanıyor..."; \
 		cp -r $(SOURCE_FONTS_DIR)/* $(PROJECT_DIR)/assets/fonts/; \
 	fi
-	@if [ -d "core" ]; then \
+	@if [ -d "project/core" ]; then \
 		echo "✅ Core mimari yapısı kopyalanıyor..."; \
-		cp -r core $(PROJECT_DIR)/lib/; \
+		cp -r project/core $(PROJECT_DIR)/lib/; \
 	fi
-	@if [ -d "common" ]; then \
+	@if [ -d "project/common" ]; then \
 		echo "✅ Common katmanı kopyalanıyor..."; \
-		cp -r common $(PROJECT_DIR)/lib/; \
+		cp -r project/common $(PROJECT_DIR)/lib/; \
 	fi
-	@if [ -d "features" ]; then \
+	@if [ -d "project/features" ]; then \
 		echo "✅ Feature'lar kopyalanıyor..."; \
-		cp -r features $(PROJECT_DIR)/lib/; \
+		cp -r project/features $(PROJECT_DIR)/lib/; \
 	fi
-	@if [ -d "$(MODULE_DIR)" ]; then \
+	@if [ -d "project/$(MODULE_DIR)" ]; then \
 		echo "✅ Module paketleri kopyalanıyor..."; \
-		cp -r $(MODULE_DIR) $(PROJECT_DIR)/; \
+		cp -r project/$(MODULE_DIR) $(PROJECT_DIR)/; \
 	fi
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: copy resources" >/dev/null 2>&1 || true
 	@echo "✅ Kaynak kopyalama tamamlandı."

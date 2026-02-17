@@ -7,14 +7,16 @@ NAME ?= geo_finder
 ORG ?= co.twowise.geo.finder
 DESCRIPTION ?= "A new Flutter project"
 
+# Oluşturulacak Flutter projesi dizini
 PROJECT_DIR := $(NAME)
 
-SOURCE_ICON := icon.png
-SOURCE_COLORS := app_colors.dart
-SOURCE_STYLES := app_text_styles.dart
-SOURCE_FONTS_DIR := fonts
+# Style kaynakları (root seviyesinde style/ altında)
+SOURCE_ICON := style/icon.png
+SOURCE_COLORS := style/app_colors.dart
+SOURCE_STYLES := style/app_text_styles.dart
+SOURCE_FONTS_DIR := style/fonts
 
-# Kendi paketlerin (module/ altındaki her pubspec.yaml = bir paket)
+# Kendi paketlerin (project/module/ altındaki her pubspec.yaml = bir paket)
 MODULE_DIR := module
 
 .PHONY: new create git_init bundle_ids directories packages assets copy_resources add_module_deps create_locator setup_minimal_router run_build_runner generate_config run_icon_gen setup_theme register_fonts clean_main message
