@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:template_name/core/base_state_management/state_type_enum.dart';
-import 'package:template_name/core/router/app_router.dart';
+import 'state_type_enum.dart';
+import '../router/app_router.dart';
 
 abstract class BaseChangeNotifier extends ChangeNotifier {
   BaseChangeNotifier();

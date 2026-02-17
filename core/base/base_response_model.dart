@@ -1,5 +1,3 @@
-// core/models/base_response_model.dart
-
 final class BaseResponseModel<T> {
   final bool success;
   final String message;

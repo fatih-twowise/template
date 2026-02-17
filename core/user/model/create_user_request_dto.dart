@@ -1,4 +1,4 @@
-import 'package:template_name/core/user/model/device.dart';
+import 'device.dart';
 
 class CreateUserRequestDto {
   final String deviceId;
