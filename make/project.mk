@@ -129,5 +129,6 @@ assets:
 		cp app_en.arb app_zh.arb && \
 		cp app_en.arb app_zh_Hans.arb && \
 		cp app_en.arb app_zh_Hant.arb
+	@cd $(PROJECT_DIR) && printf "\n# Generated localization files\nlib/core/languages/generated/\n" >> .gitignore
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup assets structure" >/dev/null 2>&1 || true
 	@echo "✅ Asset klasörleri hazır."

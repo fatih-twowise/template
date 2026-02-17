@@ -28,6 +28,14 @@ copy_resources:
 		echo "✅ Module paketleri kopyalanıyor..."; \
 		cp -r project/$(MODULE_DIR) $(PROJECT_DIR)/; \
 	fi
+	@if [ -d "project/generator" ]; then \
+		echo "✅ Asset generator klasörü kopyalanıyor..."; \
+		cp -r project/generator $(PROJECT_DIR)/generator; \
+	fi
+	@if [ -f "project/makefile" ]; then \
+		echo "✅ Proje özel makefile'ı köke kopyalanıyor..."; \
+		cp project/makefile $(PROJECT_DIR)/makefile; \
+	fi
 	@if [ -f "l10n.yaml" ]; then \
 		echo "✅ l10n.yaml kopyalanıyor..."; \
 		cp l10n.yaml $(PROJECT_DIR)/l10n.yaml; \
