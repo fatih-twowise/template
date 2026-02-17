@@ -2,18 +2,44 @@
 
 clean_main:
 	@echo "🧹 Main.dart temizleniyor..."
-	@echo "import 'package:flutter/material.dart';" > $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'dart:async';" > $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'dart:developer' show log;" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'package:flutter/material.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'package:provider/provider.dart';" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "import 'core/init/theme/app_theme.dart';" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'core/utils/theme/app_theme.dart';" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'core/init/app_initialize.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/router/app_router.dart';" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "import 'core/languages/app_locale.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/languages/language_controller.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'locator.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "void main() async {" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "  WidgetsFlutterBinding.ensureInitialized();" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "  await configureDependencies();" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "  runApp(const MyApp());" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "Future<void> main() async {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "  await runZonedGuarded(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    () async {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      await AppInitialize.init();" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      runApp(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "        MultiProvider(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          providers: [" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            ChangeNotifierProvider(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "              create: (_) => getIt<LanguageController>()..initController()," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            )," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          ]," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          child: const MyApp()," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "        )," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      );" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    }," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    (error, stack) {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      log('App Error: $error', error: error, stackTrace: stack);" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      // Firebase initialization / Crashlytics entegrasyonunu burada yapabilirsin." >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      // FlutterError.onError = (errorDetails) {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      //   // unawaited(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      //   //   FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails)," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      //   // );" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      // };" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    }," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "  );" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "class MyApp extends StatelessWidget {" >> $(PROJECT_DIR)/lib/main.dart
@@ -21,19 +47,13 @@ clean_main:
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  @override" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  Widget build(BuildContext context) {" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "    return ChangeNotifierProvider<LanguageController>(" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      create: (_) => getIt<LanguageController>()..initController()," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      child: Consumer<LanguageController>(" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "        builder: (context, lang, _) {" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "          return MaterialApp.router(" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "            title: '$(NAME)'," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "            debugShowCheckedModeBanner: false," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "            theme: AppTheme.lightTheme," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "            locale: lang.locale," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "            routerConfig: appRouter," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "          );" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "        }," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      )," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    final lang = context.watch<LanguageController>();" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    return MaterialApp.router(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      title: '$(NAME)'," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      debugShowCheckedModeBanner: false," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      theme: AppTheme.lightTheme," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      locale: lang.locale," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      routerConfig: appRouter," >> $(PROJECT_DIR)/lib/main.dart
 	@echo "    );" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  }" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/main.dart

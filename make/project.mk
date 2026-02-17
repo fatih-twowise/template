@@ -28,10 +28,8 @@ directories:
 	@echo "📂 Klasör yapısı oluşturuluyor..."
 	@mkdir -p $(PROJECT_DIR)/lib/common/widgets
 	@mkdir -p $(PROJECT_DIR)/lib/common/extensions
-	@mkdir -p $(PROJECT_DIR)/lib/core/constants
-	@mkdir -p $(PROJECT_DIR)/lib/core/init/theme
-	@mkdir -p $(PROJECT_DIR)/lib/core/init/network
-	@mkdir -p $(PROJECT_DIR)/lib/core/utils
+	@mkdir -p $(PROJECT_DIR)/lib/core/utils/theme
+	@mkdir -p $(PROJECT_DIR)/lib/core/utils/constants
 	@mkdir -p $(PROJECT_DIR)/lib/features/auth
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup directories" >/dev/null 2>&1 || true
 	@echo "✅ Klasör yapısı tamamlandı."
