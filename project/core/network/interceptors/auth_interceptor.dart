@@ -2,12 +2,13 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../api_paths.dart';
 import '../../router/app_router.dart';
+import '../../../locator.dart';
 import '../../user/user_controller.dart';
 
 class AuthInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
-    final token = UserController.instance.token;
+    final token = getIt<UserController>().token;
     debugPrint(token);
     if (token != null) {
       options.headers['Authorization'] = 'Bearer $token';
@@ -27,7 +28,7 @@ class AuthInterceptor extends Interceptor {
   ) async {
     final String requestUrl = response.requestOptions.uri.toString();
     if (requestUrl != '${ApiPaths.baseUrl}/api/users/me') {
-      await UserController.instance.updateUserCreditsAndStatus();
+      await getIt<UserController>().updateUserCreditsAndStatus();
     }
     handler.next(response);
   }

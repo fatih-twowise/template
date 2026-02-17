@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:injectable/injectable.dart';
 
 import '../base_state_management/base_change_notifier.dart';
 import '../../common/dialogs/app_dialogs.dart';
@@ -15,12 +16,11 @@ import 'package:device_uuid/device_uuid.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+@lazySingleton
 final class UserController extends BaseChangeNotifier {
-  UserController._();
+  UserController();
   final UserRepository _repository = UserRepository();
   final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
-
-  static UserController instance = UserController._();
   bool seenOnboarding = false;
   String? token;
   User? user;
