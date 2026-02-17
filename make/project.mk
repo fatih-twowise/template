@@ -1,4 +1,4 @@
-# Proje oluşturma, git init, klasörler, paketler, asset'ler
+# Proje oluşturma, git init, bundle id fix, klasörler, paketler, asset'ler
 
 create:
 	@echo "🚀 Flutter projesi oluşturuluyor: $(NAME)..."
@@ -16,6 +16,13 @@ git_init:
 	fi
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: init project" >/dev/null 2>&1 || true
 	@echo "✅ Git init ve dev branch hazır."
+
+bundle_ids:
+	@echo "🆔 Bundle ID'ler güncelleniyor (Android + iOS -> $(ORG))..."
+	@cd $(PROJECT_DIR)/android && sed -i '' 's/^[[:space:]]*applicationId = \".*\"/        applicationId = \"$(ORG)\"/' app/build.gradle.kts && sed -i '' 's/^[[:space:]]*namespace = \".*\"/    namespace = \"$(ORG)\"/' app/build.gradle.kts
+	@cd $(PROJECT_DIR)/ios && sed -i '' 's/PRODUCT_BUNDLE_IDENTIFIER = [^;]*;/PRODUCT_BUNDLE_IDENTIFIER = $(ORG);/g' Runner.xcodeproj/project.pbxproj
+	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: fix bundle identifiers" >/dev/null 2>&1 || true
+	@echo "✅ Bundle ID güncellemesi tamamlandı."
 
 directories:
 	@echo "📂 Klasör yapısı oluşturuluyor..."
