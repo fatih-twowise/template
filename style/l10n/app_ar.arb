@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "البريد الإلكتروني مطلوب.",
+  "validatorEmailInvalid": "يرجى إدخال بريد إلكتروني صالح.",
+
+  "settings": "الإعدادات",
+  "language": "اللغة",
+  "shareApp": "مشاركة التطبيق",
+  "termsOfUse": "شروط الاستخدام",
+  "privacyPolicy": "سياسة الخصوصية",
+  "rateUs": "قيّمنا",
+  "contactUs": "اتصل بنا",
+
+  "userId": "معرّف المستخدم",
+  "membershipStatus": "حالة الاشتراك",
+  "timeLeftToRenewCredit": "الوقت المتبقي لتجديد الرصيد",
+  "durationDays": "أيام",
+  "durationHours": "ساعات",
+  "durationMinutes": "دقائق",
+  "idCopiedToClipboard": "تم نسخ المعرّف إلى الحافظة.",
+
+  "contactUsSubtitle": "املأ النموذج أدناه وسنعاود الاتصال بك في أقرب وقت ممكن.",
+  "contactName": "الاسم",
+  "contactEmail": "البريد الإلكتروني",
+  "contactMessage": "الرسالة",
+  "contactSubject": "الموضوع",
+  "contactSubjectPayment": "مشكلة في الدفع",
+  "contactSubjectAppPerformance": "أداء التطبيق",
+  "contactSubjectRequestSuggestion": "طلب/اقتراح",
+  "contactSubjectOther": "أخرى",
+  "contactSubmit": "إرسال",
+
+  "validatorNameRequired": "الاسم مطلوب.",
+  "validatorSubjectRequired": "يرجى اختيار موضوع.",
+  "validatorMessageRequired": "الرسالة مطلوبة."
+}
+

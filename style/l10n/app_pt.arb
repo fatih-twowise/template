@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "E-mail é obrigatório.",
+  "validatorEmailInvalid": "Insira um e-mail válido.",
+
+  "settings": "Configurações",
+  "language": "Idioma",
+  "shareApp": "Compartilhar app",
+  "termsOfUse": "Termos de uso",
+  "privacyPolicy": "Política de privacidade",
+  "rateUs": "Avalie-nos",
+  "contactUs": "Fale conosco",
+
+  "userId": "ID do usuário",
+  "membershipStatus": "Status da assinatura",
+  "timeLeftToRenewCredit": "Tempo restante para renovar o crédito",
+  "durationDays": "dias",
+  "durationHours": "horas",
+  "durationMinutes": "minutos",
+  "idCopiedToClipboard": "ID copiado para a área de transferência.",
+
+  "contactUsSubtitle": "Preencha o formulário abaixo e retornaremos o mais rápido possível.",
+  "contactName": "Nome",
+  "contactEmail": "E-mail",
+  "contactMessage": "Mensagem",
+  "contactSubject": "Assunto",
+  "contactSubjectPayment": "Problema de pagamento",
+  "contactSubjectAppPerformance": "Performance do app",
+  "contactSubjectRequestSuggestion": "Pedido/Sugestão",
+  "contactSubjectOther": "Outro",
+  "contactSubmit": "Enviar",
+
+  "validatorNameRequired": "Nome é obrigatório.",
+  "validatorSubjectRequired": "Selecione um assunto.",
+  "validatorMessageRequired": "Mensagem é obrigatória."
+}
+

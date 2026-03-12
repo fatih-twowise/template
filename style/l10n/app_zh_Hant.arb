@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "電子郵件為必填欄位。",
+  "validatorEmailInvalid": "請輸入有效的電子郵件地址。",
+
+  "settings": "設定",
+  "language": "語言",
+  "shareApp": "分享應用程式",
+  "termsOfUse": "使用條款",
+  "privacyPolicy": "隱私權政策",
+  "rateUs": "為我們評分",
+  "contactUs": "聯絡我們",
+
+  "userId": "使用者 ID",
+  "membershipStatus": "訂閱狀態",
+  "timeLeftToRenewCredit": "距離額度更新剩餘時間",
+  "durationDays": "天",
+  "durationHours": "小時",
+  "durationMinutes": "分鐘",
+  "idCopiedToClipboard": "ID 已複製到剪貼簿。",
+
+  "contactUsSubtitle": "請填寫下列表單，我們會盡快回覆您。",
+  "contactName": "姓名",
+  "contactEmail": "電子郵件",
+  "contactMessage": "訊息",
+  "contactSubject": "主題",
+  "contactSubjectPayment": "付款問題",
+  "contactSubjectAppPerformance": "應用程式效能",
+  "contactSubjectRequestSuggestion": "需求／建議",
+  "contactSubjectOther": "其他",
+  "contactSubmit": "送出",
+
+  "validatorNameRequired": "姓名為必填欄位。",
+  "validatorSubjectRequired": "請選擇主題。",
+  "validatorMessageRequired": "訊息為必填欄位。"
+}
+

@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "Email là bắt buộc.",
+  "validatorEmailInvalid": "Vui lòng nhập email hợp lệ.",
+
+  "settings": "Cài đặt",
+  "language": "Ngôn ngữ",
+  "shareApp": "Chia sẻ ứng dụng",
+  "termsOfUse": "Điều khoản sử dụng",
+  "privacyPolicy": "Chính sách quyền riêng tư",
+  "rateUs": "Đánh giá chúng tôi",
+  "contactUs": "Liên hệ",
+
+  "userId": "ID người dùng",
+  "membershipStatus": "Trạng thái gói",
+  "timeLeftToRenewCredit": "Thời gian còn lại để gia hạn tín dụng",
+  "durationDays": "ngày",
+  "durationHours": "giờ",
+  "durationMinutes": "phút",
+  "idCopiedToClipboard": "ID đã được sao chép vào bộ nhớ tạm.",
+
+  "contactUsSubtitle": "Hãy điền vào biểu mẫu bên dưới, chúng tôi sẽ phản hồi sớm nhất có thể.",
+  "contactName": "Tên",
+  "contactEmail": "Email",
+  "contactMessage": "Tin nhắn",
+  "contactSubject": "Chủ đề",
+  "contactSubjectPayment": "Vấn đề thanh toán",
+  "contactSubjectAppPerformance": "Hiệu suất ứng dụng",
+  "contactSubjectRequestSuggestion": "Yêu cầu/Đề xuất",
+  "contactSubjectOther": "Khác",
+  "contactSubmit": "Gửi",
+
+  "validatorNameRequired": "Tên là bắt buộc.",
+  "validatorSubjectRequired": "Vui lòng chọn chủ đề.",
+  "validatorMessageRequired": "Tin nhắn là bắt buộc."
+}
+

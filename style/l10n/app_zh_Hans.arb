@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "邮箱为必填项。",
+  "validatorEmailInvalid": "请输入有效的邮箱地址。",
+
+  "settings": "设置",
+  "language": "语言",
+  "shareApp": "分享应用",
+  "termsOfUse": "使用条款",
+  "privacyPolicy": "隐私政策",
+  "rateUs": "给我们评分",
+  "contactUs": "联系我们",
+
+  "userId": "用户 ID",
+  "membershipStatus": "订阅状态",
+  "timeLeftToRenewCredit": "距离额度续期剩余时间",
+  "durationDays": "天",
+  "durationHours": "小时",
+  "durationMinutes": "分钟",
+  "idCopiedToClipboard": "ID 已复制到剪贴板。",
+
+  "contactUsSubtitle": "请填写以下表单，我们会尽快回复你。",
+  "contactName": "姓名",
+  "contactEmail": "邮箱",
+  "contactMessage": "消息",
+  "contactSubject": "主题",
+  "contactSubjectPayment": "支付问题",
+  "contactSubjectAppPerformance": "应用性能",
+  "contactSubjectRequestSuggestion": "需求/建议",
+  "contactSubjectOther": "其他",
+  "contactSubmit": "提交",
+
+  "validatorNameRequired": "姓名为必填项。",
+  "validatorSubjectRequired": "请选择主题。",
+  "validatorMessageRequired": "消息为必填项。"
+}
+

@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "Требуется электронная почта.",
+  "validatorEmailInvalid": "Пожалуйста, введите корректный адрес электронной почты.",
+
+  "settings": "Настройки",
+  "language": "Язык",
+  "shareApp": "Поделиться приложением",
+  "termsOfUse": "Условия использования",
+  "privacyPolicy": "Политика конфиденциальности",
+  "rateUs": "Оценить нас",
+  "contactUs": "Связаться с нами",
+
+  "userId": "ID пользователя",
+  "membershipStatus": "Статус подписки",
+  "timeLeftToRenewCredit": "Оставшееся время до обновления кредита",
+  "durationDays": "дн.",
+  "durationHours": "ч.",
+  "durationMinutes": "мин.",
+  "idCopiedToClipboard": "ID скопирован в буфер обмена.",
+
+  "contactUsSubtitle": "Заполните форму ниже, и мы свяжемся с вами как можно скорее.",
+  "contactName": "Имя",
+  "contactEmail": "Электронная почта",
+  "contactMessage": "Сообщение",
+  "contactSubject": "Тема",
+  "contactSubjectPayment": "Проблема с оплатой",
+  "contactSubjectAppPerformance": "Производительность приложения",
+  "contactSubjectRequestSuggestion": "Запрос/Предложение",
+  "contactSubjectOther": "Другое",
+  "contactSubmit": "Отправить",
+
+  "validatorNameRequired": "Имя обязательно для заполнения.",
+  "validatorSubjectRequired": "Пожалуйста, выберите тему.",
+  "validatorMessageRequired": "Сообщение обязательно для заполнения."
+}
+

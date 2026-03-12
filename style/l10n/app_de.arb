@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "E-Mail ist erforderlich.",
+  "validatorEmailInvalid": "Bitte eine gültige E-Mail-Adresse eingeben.",
+
+  "settings": "Einstellungen",
+  "language": "Sprache",
+  "shareApp": "App teilen",
+  "termsOfUse": "Nutzungsbedingungen",
+  "privacyPolicy": "Datenschutzerklärung",
+  "rateUs": "App bewerten",
+  "contactUs": "Kontakt",
+
+  "userId": "Benutzer-ID",
+  "membershipStatus": "Mitgliedsstatus",
+  "timeLeftToRenewCredit": "Verbleibende Zeit bis zur Guthaben-Erneuerung",
+  "durationDays": "Tage",
+  "durationHours": "Stunden",
+  "durationMinutes": "Minuten",
+  "idCopiedToClipboard": "ID wurde in die Zwischenablage kopiert.",
+
+  "contactUsSubtitle": "Fülle das Formular unten aus, wir melden uns so schnell wie möglich.",
+  "contactName": "Name",
+  "contactEmail": "E-Mail",
+  "contactMessage": "Nachricht",
+  "contactSubject": "Betreff",
+  "contactSubjectPayment": "Zahlungsproblem",
+  "contactSubjectAppPerformance": "App-Performance",
+  "contactSubjectRequestSuggestion": "Wunsch/Vorschlag",
+  "contactSubjectOther": "Sonstiges",
+  "contactSubmit": "Senden",
+
+  "validatorNameRequired": "Name ist erforderlich.",
+  "validatorSubjectRequired": "Bitte einen Betreff auswählen.",
+  "validatorMessageRequired": "Nachricht ist erforderlich."
+}
+
