@@ -30,3 +30,4 @@ include make/project.mk
 include make/copy.mk
 include make/theme.mk
 include make/app.mk
+include make/languages.mk

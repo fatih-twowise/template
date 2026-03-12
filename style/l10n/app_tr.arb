@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "E-posta zorunludur",
+  "validatorEmailInvalid": "Lütfen geçerli bir e-posta girin",
+
+  "settings": "Ayarlar",
+  "language": "Dil",
+  "shareApp": "Uygulamayı Paylaş",
+  "termsOfUse": "Kullanım Şartları",
+  "privacyPolicy": "Gizlilik Politikası",
+  "rateUs": "Bizi Değerlendir",
+  "contactUs": "Bize Ulaşın",
+
+  "userId": "Kullanıcı ID",
+  "membershipStatus": "Üyelik Durumu",
+  "timeLeftToRenewCredit": "Kredi Yenilenmesine Kalan Süre",
+  "durationDays": "gün",
+  "durationHours": "saat",
+  "durationMinutes": "dakika",
+  "idCopiedToClipboard": "ID panoya kopyalandı",
+
+  "contactUsSubtitle": "Aşağıdaki formu doldurun, en kısa sürede size geri döneceğiz.",
+  "contactName": "İsim",
+  "contactEmail": "E-posta",
+  "contactMessage": "Mesaj",
+  "contactSubject": "Konu",
+  "contactSubjectPayment": "Ödeme Problemi",
+  "contactSubjectAppPerformance": "Uygulama Performansı",
+  "contactSubjectRequestSuggestion": "İstek/Öneri",
+  "contactSubjectOther": "Diğer",
+  "contactSubmit": "Gönder",
+
+  "validatorNameRequired": "İsim zorunludur",
+  "validatorSubjectRequired": "Lütfen bir konu seçin",
+  "validatorMessageRequired": "Mesaj zorunludur"
+}
+

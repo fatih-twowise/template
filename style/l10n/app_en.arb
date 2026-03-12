@@ -1,0 +1,37 @@
+{
+  "app_name": "__APP_NAME__",
+  "validatorEmailRequired": "Email is required.",
+  "validatorEmailInvalid": "Email is invalid.",
+
+  "settings": "Settings",
+  "language": "Language",
+  "shareApp": "Share App",
+  "termsOfUse": "Terms of Use",
+  "privacyPolicy": "Privacy Policy",
+  "rateUs": "Rate Us",
+  "contactUs": "Contact Us",
+
+  "userId": "User ID",
+  "membershipStatus": "Membership Status",
+  "timeLeftToRenewCredit": "Time Left to Renew Credit",
+  "durationDays": "days",
+  "durationHours": "hours",
+  "durationMinutes": "minutes",
+  "idCopiedToClipboard": "ID copied to clipboard",
+
+  "contactUsSubtitle": "Fill the form below and we'll get back to you as soon as possible.",
+  "contactName": "Name",
+  "contactEmail": "Email",
+  "contactMessage": "Message",
+  "contactSubject": "Subject",
+  "contactSubjectPayment": "Payment Issue",
+  "contactSubjectAppPerformance": "App Performance",
+  "contactSubjectRequestSuggestion": "Request/Suggestion",
+  "contactSubjectOther": "Other",
+  "contactSubmit": "Submit",
+
+  "validatorNameRequired": "Name is required",
+  "validatorSubjectRequired": "Please select a subject",
+  "validatorMessageRequired": "Message is required"
+}
+

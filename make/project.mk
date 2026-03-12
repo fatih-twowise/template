@@ -116,19 +116,7 @@ assets:
 	@mkdir -p $(PROJECT_DIR)/assets/icons
 	@mkdir -p $(PROJECT_DIR)/assets/fonts
 	@mkdir -p $(PROJECT_DIR)/assets/l10n
-	@cd $(PROJECT_DIR)/assets/l10n && \
-		echo '{ "app_name": "$(NAME)", "validatorEmailRequired": "Email is required.", "validatorEmailInvalid": "Email is invalid." }' > app_en.arb && \
-		cp app_en.arb app_tr.arb && \
-		cp app_en.arb app_de.arb && \
-		cp app_en.arb app_es.arb && \
-		cp app_en.arb app_fr.arb && \
-		cp app_en.arb app_pt.arb && \
-		cp app_en.arb app_ru.arb && \
-		cp app_en.arb app_vi.arb && \
-		cp app_en.arb app_ar.arb && \
-		cp app_en.arb app_zh.arb && \
-		cp app_en.arb app_zh_Hans.arb && \
-		cp app_en.arb app_zh_Hant.arb
+	@$(MAKE) -f make/languages.mk generate-l10n ARB_DIR="$(PROJECT_DIR)/assets/l10n" NAME="$(NAME)"
 	@cd $(PROJECT_DIR) && printf "\n# Generated localization files\nlib/core/languages/generated/\n" >> .gitignore
 	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup assets structure" >/dev/null 2>&1 || true
 	@echo "✅ Asset klasörleri hazır."
