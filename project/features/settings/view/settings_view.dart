@@ -60,7 +60,7 @@ class _SettingsScreenWrapperState extends State<_SettingsScreenWrapper> {
       tileTitleStyle: context.textTheme.bodyMedium?.copyWith(
             color: AppColors.white,
           ) ??
-          AppTextStyles.body1SemiBold.copyWith(
+          AppTextStyles.body1Semibold.copyWith(
             color: AppColors.white,
           ),
       tileTrailingIconColor: AppColors.white,

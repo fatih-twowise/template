@@ -88,55 +88,60 @@ run_build_runner:
 
 setup_minimal_router:
 	@echo "🛣 Router yazılıyor (splash / onboarding / shell: home + settings)..."
-	@echo "import 'package:flutter/material.dart';" > $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import 'package:go_router/go_router.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import 'package:provider/provider.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import 'app_route_paths.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../locator.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../features/splash/view/splash_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../features/onboarding/view/onboarding_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../features/main/main_wrapper.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../features/main/main_wrapper_controller.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../features/home/view/home_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "import '../../features/settings/view/settings_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "final GoRouter appRouter = GoRouter(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "  navigatorKey: navigatorKey," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "  initialLocation: AppRoutePaths.splash," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "  routes: [" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "    GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      path: AppRoutePaths.splash," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      builder: (context, state) => const SplashView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "    )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "    GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      path: AppRoutePaths.onboarding," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      builder: (context, state) => const OnboardingView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "    )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "    ShellRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      builder: (context, state, child) => ChangeNotifierProvider(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "        create: (_) => getIt<MainWrapperController>()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "        child: MainWrapper(child: child)," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      routes: [" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "        GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "          path: AppRoutePaths.home," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "          builder: (context, state) => const HomeView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "        )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "        GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "          path: AppRoutePaths.settings," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "          builder: (context, state) => const SettingsView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "        )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "      ]," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "    )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "  ]," >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo ");" >> $(PROJECT_DIR)/lib/core/router/app_router.dart
-	@echo "mixin AppRoutePaths {" > $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
-	@echo "  static const String splash = '/splash';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
-	@echo "  static const String onboarding = '/onboarding';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
-	@echo "  static const String home = '/home';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
-	@echo "  static const String settings = '/settings';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
-	@echo "}" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart
-	@cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup router" >/dev/null 2>&1 || true
-	@echo "✅ Router kurulumu tamamlandı."
+	@if [ ! -f "$(PROJECT_DIR)/lib/core/router/app_router.dart" ]; then \
+		echo "⚠️  Mevcut router bulunamadı, minimal router oluşturuluyor..."; \
+		echo "import 'package:flutter/material.dart';" > $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import 'package:go_router/go_router.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import 'package:provider/provider.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import 'app_route_paths.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../locator.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../features/splash/view/splash_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../features/onboarding/view/onboarding_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../features/main/main_wrapper.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../features/main/main_wrapper_controller.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../features/home/view/home_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "import '../../features/settings/view/settings_view.dart';" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "final GoRouter appRouter = GoRouter(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "  navigatorKey: navigatorKey," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "  initialLocation: AppRoutePaths.splash," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "  routes: [" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "    GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      path: AppRoutePaths.splash," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      builder: (context, state) => const SplashView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "    )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "    GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      path: AppRoutePaths.onboarding," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      builder: (context, state) => const OnboardingView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "    )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "    ShellRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      builder: (context, state, child) => ChangeNotifierProvider(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "        create: (_) => getIt<MainWrapperController>()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "        child: MainWrapper(child: child)," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      routes: [" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "        GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "          path: AppRoutePaths.home," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "          builder: (context, state) => const HomeView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "        )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "        GoRoute(" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "          path: AppRoutePaths.settings," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "          builder: (context, state) => const SettingsView()," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "        )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "      ]," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "    )," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "  ]," >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo ");" >> $(PROJECT_DIR)/lib/core/router/app_router.dart; \
+		echo "mixin AppRoutePaths {" > $(PROJECT_DIR)/lib/core/router/app_route_paths.dart; \
+		echo "  static const String splash = '/splash';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart; \
+		echo "  static const String onboarding = '/onboarding';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart; \
+		echo "  static const String home = '/home';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart; \
+		echo "  static const String settings = '/settings';" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart; \
+		echo "}" >> $(PROJECT_DIR)/lib/core/router/app_route_paths.dart; \
+		cd $(PROJECT_DIR) && git add . >/dev/null 2>&1 && git commit -m "chore: setup router" >/dev/null 2>&1 || true; \
+		echo "✅ Minimal router kurulumu tamamlandı."; \
+	else \
+		echo "✅ Mevcut router bulundu, minimal router oluşturulmadı."; \
+	fi

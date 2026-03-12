@@ -66,6 +66,7 @@ packages:
 		echo "  # UI Helpers" >> pubspec.yaml && \
 		echo "  cached_network_image: ^3.4.1" >> pubspec.yaml && \
 		echo "  provider: ^6.1.5+1" >> pubspec.yaml && \
+		echo "  flutter_screenutil: ^5.9.3" >> pubspec.yaml && \
 		echo "" >> pubspec.yaml && \
 		echo "  # DI & Codegen" >> pubspec.yaml && \
 		echo "  injectable: ^2.7.1+4" >> pubspec.yaml && \

@@ -7,11 +7,13 @@ clean_main:
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'package:flutter/material.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'package:provider/provider.dart';" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'package:flutter_screenutil/flutter_screenutil.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/utils/theme/app_theme.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/init/app_initialize.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/router/app_router.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'core/languages/language_controller.dart';" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "import 'core/languages/generated/app_localizations.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "import 'locator.dart';" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "Future<void> main() async {" >> $(PROJECT_DIR)/lib/main.dart
@@ -48,12 +50,29 @@ clean_main:
 	@echo "  @override" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  Widget build(BuildContext context) {" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "    final lang = context.watch<LanguageController>();" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "    return MaterialApp.router(" >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      title: '$(NAME)'," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      debugShowCheckedModeBanner: false," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      theme: AppTheme.lightTheme," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      locale: lang.locale," >> $(PROJECT_DIR)/lib/main.dart
-	@echo "      routerConfig: appRouter," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "    return ScreenUtilInit(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      designSize: const Size(393, 852)," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      minTextAdapt: true," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      splitScreenMode: true," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      builder: (context, child) {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "        return MaterialApp.router(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          title: '$(NAME)'," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          debugShowCheckedModeBanner: false," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          theme: AppTheme.lightTheme," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          locale: lang.locale," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          localizationsDelegates: AppLocalizations.localizationsDelegates," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          supportedLocales: AppLocalizations.supportedLocales," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          routerConfig: appRouter," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          builder: (context, widget) {" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            return MediaQuery(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "              data: MediaQuery.of(context).copyWith(" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "                textScaler: const TextScaler.linear(1.0)," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "              )," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "              child: widget ?? const SizedBox.shrink()," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "            );" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "          }," >> $(PROJECT_DIR)/lib/main.dart
+	@echo "        );" >> $(PROJECT_DIR)/lib/main.dart
+	@echo "      }," >> $(PROJECT_DIR)/lib/main.dart
 	@echo "    );" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "  }" >> $(PROJECT_DIR)/lib/main.dart
 	@echo "}" >> $(PROJECT_DIR)/lib/main.dart
