@@ -30,11 +30,10 @@ setup_theme:
 	@echo "      colorScheme: ColorScheme.fromSeed(" >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "        seedColor: AppColors.primaryGreen," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "        primary: AppColors.primaryGreen," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
-	@echo "        background: AppColors.background," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "        surface: AppColors.secDark," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "        error: AppColors.error100," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "      )," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
-	@echo "      scaffoldBackgroundColor: AppColors.background," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
+	@echo "      scaffoldBackgroundColor: AppColors.white," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "      textTheme: TextTheme(" >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "        titleLarge: AppTextStyles.h1Semibold," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart
 	@echo "        titleMedium: AppTextStyles.h2Semibold," >> $(PROJECT_DIR)/lib/core/utils/theme/app_theme.dart

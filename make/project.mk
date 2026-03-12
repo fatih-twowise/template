@@ -95,6 +95,7 @@ packages:
 		echo "  uses-material-design: true" >> pubspec.yaml && \
 		echo "  assets:" >> pubspec.yaml && \
 		echo "    - assets/images/" >> pubspec.yaml && \
+		echo "    - assets/images/flags/" >> pubspec.yaml && \
 		echo "    - assets/icons/" >> pubspec.yaml && \
 		echo "    - assets/l10n/" >> pubspec.yaml && \
 		echo "  fonts:" >> pubspec.yaml && \
