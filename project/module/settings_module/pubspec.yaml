@@ -1,0 +1,19 @@
+name: settings_module
+description: A reusable settings and language management module.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_screenutil: ^5.9.3
+  flutter_svg: ^2.0.10
+  url_launcher: ^6.3.0
+  share_plus: ^12.0.1
+
+dev_dependencies:
+  flutter_lints: ^3.0.0
